@@ -1,0 +1,11 @@
+name: Keep alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping server
+        run: curl -fsS --max-time 60 "${{ vars.SERVER_URL || 'https://cosmogramserver.onrender.com' }}/health" || true

@@ -2,14 +2,11 @@ services:
   - type: web
     name: cosmogramserver
     runtime: docker
-    plan: starter        # для постоянного хранения нужен диск (платный план)
-    disk:
-      name: data
-      mountPath: /data
-      sizeGB: 1
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
     envVars:
       - key: CREATOR_KEY
-        sync: false      # задайте в панели Render
+        generateValue: true   # Render сам создаст секретный ключ создателя (смотри Environment в панели)
       - key: DEV_CODES
-        value: "1"       # поставьте 0, когда подключите SMS
-      # - key: TWILIO_SID / TWILIO_TOKEN / TWILIO_FROM — для настоящих SMS
+        value: "1"            # 0, когда подключите SMS
